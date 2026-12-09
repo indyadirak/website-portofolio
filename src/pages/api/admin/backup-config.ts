@@ -49,7 +49,9 @@ function parseSaKey(raw: string): {
 
 function encryptKey(secret: string, plaintext: string): string {
   const iv = randomBytes(12);
-  const cipher = createCipheriv("aes-256-gcm", Buffer.from(secret, "utf8"), iv);
+  const cipher = createCipheriv("aes-256-gcm", Buffer.from(secret, "utf8"), iv, {
+    authTagLength: 16,
+  });
   const ct = Buffer.concat([cipher.update(plaintext, "utf8"), cipher.final()]);
   const tag = cipher.getAuthTag();
   return `enc:${iv.toString("base64")}:${tag.toString("base64")}:${ct.toString("base64")}`;
