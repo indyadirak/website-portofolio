@@ -1000,7 +1000,7 @@ export const en: Dictionary = {
     },
   },
   meta: {
-    home: "Portfolio of Indy Adira Khalfani, a network & cyber security technician — cloud computing, network infrastructure, security assessments, and IT support.",
+    home: "Cloud computing, network infrastructure, cybersecurity, and IT support — building systems that are reliable and secure from the start.",
     homeTitle: "Indy Adira Khalfani — Network & Cyber Security Technician",
     projects: "IT projects by Indy Adira Khalfani — red team labs, IDS & honeypot, cloud, network, and cybersecurity work with documented case studies and technical notes.",
     certificates: "Competency certificates and technical training in network & cyber security by Indy Adira Khalfani, with issuer details and credential verification links.",
