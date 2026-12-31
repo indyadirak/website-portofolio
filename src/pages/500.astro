@@ -2,7 +2,6 @@
 import MainLayout from "../layouts/MainLayout.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { getDictionary, localeFromPathname } from "../lib/i18n";
-import { siteConfig } from "../lib/config";
 
 // 500.astro adalah halaman error khusus Astro: dirender OTOMATIS saat
 // sebuah halaman/middleware melempar error tak terduga (SSR), jadi
@@ -17,7 +16,7 @@ const t = getDictionary(locale);
 const e = t.errorPages.serverError;
 ---
 
-<MainLayout title={`500 — ${siteConfig.name}`}>
+<MainLayout title="500">
   <div class="mx-auto flex min-h-[60vh] max-w-2xl flex-col items-center justify-center px-6 py-24 text-center">
     <p class="font-mono text-6xl font-bold text-cyber-danger glow-text">500</p>
     <h1 class="mt-6 font-mono text-2xl font-bold text-white">{e.title}</h1>
