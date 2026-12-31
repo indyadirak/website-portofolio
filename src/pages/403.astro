@@ -2,7 +2,6 @@
 import MainLayout from "../layouts/MainLayout.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { getDictionary, localeFromPathname } from "../lib/i18n";
-import { siteConfig } from "../lib/config";
 
 // SSR: halaman ini dirender dinamis (bisa di-rewrite dari middleware
 // dengan status 403), jadi jangan di-prerender seperti 404.
@@ -21,7 +20,7 @@ const e = t.errorPages.forbidden;
 const isLoggedIn = Boolean(Astro.locals.user);
 ---
 
-<MainLayout title={`403 — ${siteConfig.name}`}>
+<MainLayout title="403">
   <div class="mx-auto flex min-h-[60vh] max-w-2xl flex-col items-center justify-center px-6 py-24 text-center">
     <p class="font-mono text-6xl font-bold text-cyber-danger glow-text">403</p>
     <h1 class="mt-6 font-mono text-2xl font-bold text-white">{e.title}</h1>

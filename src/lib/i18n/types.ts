@@ -892,10 +892,15 @@ export interface Dictionary {
   };
   meta: {
     home: string;
+    /** Judul lengkap homepage (nama + peran), tanpa sufiks brand tambahan. */
+    homeTitle: string;
     projects: string;
     certificates: string;
     about: string;
     contact: string;
+    privacy: string;
+    security: string;
+    writeups: string;
     projectDetail: string;
   };
 }

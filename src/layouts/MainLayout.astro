@@ -31,16 +31,23 @@ const pathname = Astro.url.pathname;
 const locale: Locale = localeFromPathname(pathname) ?? "id";
 const t = getDictionary(locale);
 
-const pageTitle = title === siteConfig.name ? title : `${title} — ${siteConfig.name}`;
+// Halaman dalam: "<Judul Halaman> — Indy Adira Khalfani". Judul homepage
+// sudah memuat nama lengkap sehingga dipakai apa adanya.
+const pageTitle = title.includes(siteConfig.author.name)
+  ? title
+  : `${title} — ${siteConfig.author.name}`;
 
 // Path relatif di dalam prefix bahasa: "/en/projects/" -> "projects"
 const rest = pathname.replace(/^\/(id|en)\//, "").replace(/\/+$/, "");
 
 // ===== SEO: canonical + hreflang (setiap locale + x-default) =====
 const canonical = new URL(getRelativeLocaleUrl(locale, rest), siteConfig.url);
-const hreflangLinks = locales
-  .filter((l) => l !== locale)
-  .map((l) => ({ locale: l, url: new URL(getRelativeLocaleUrl(l, rest), siteConfig.url) }));
+// Sertakan locale aktif (self-referencing) + pasangan locale lainnya agar
+// setiap halaman memuat id, en, dan x-default yang konsisten timbal-balik.
+const hreflangLinks = locales.map((l) => ({
+  locale: l,
+  url: new URL(getRelativeLocaleUrl(l, rest), siteConfig.url),
+}));
 const xDefaultUrl = new URL(getRelativeLocaleUrl("id", rest), siteConfig.url);
 
 // ===== Open Graph locale-aware =====
