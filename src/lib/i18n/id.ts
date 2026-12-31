@@ -1000,7 +1000,7 @@ export const id: Dictionary = {
     },
   },
   meta: {
-    home: "Portofolio Indy Adira Khalfani, teknisi jaringan & keamanan siber — project cloud computing, infrastructure network, penilaian kerentanan, dan IT support.",
+    home: "Cloud computing, network infrastructure, keamanan siber, dan IT support — membangun sistem yang andal dan aman sejak awal.",
     homeTitle: "Indy Adira Khalfani — Teknisi Jaringan & Keamanan Siber",
     projects: "Kumpulan project IT Indy Adira Khalfani — lab red team, IDS & honeypot, cloud, network, dan keamanan siber lengkap dengan studi kasus serta dokumentasi teknis.",
     certificates: "Sertifikat kompetensi dan pelatihan teknis Indy Adira Khalfani di bidang network & cyber security, lengkap dengan detail penerbit dan kredensial.",
