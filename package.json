@@ -25,11 +25,11 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@cloudflare/workers-types": "^5.20261128.1",
+    "@cloudflare/workers-types": "^5.20261223.1",
     "@types/qrcode": "^1.5.6",
     "astro-og-canvas": "^0.13.3",
     "typescript": "^6.0.3",
-    "wrangler": "^4.169.0"
+    "wrangler": "^4.177.0"
   },
   "overrides": {
     "ws": "^8.23.4",
